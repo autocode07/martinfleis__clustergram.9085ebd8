@@ -180,12 +180,6 @@ class Clustergram:
 
         for n in self.k_range:
             s = time()
-            if minibatch:
-                results = MiniBatchKMeans(n_clusters=n, **self.engine_kwargs).fit(
-                    data, **kwargs
-                )
-            else:
-                results = KMeans(n_clusters=n, **self.engine_kwargs).fit(data, **kwargs)
 
             self.labels[n] = results.labels_
             self.cluster_centers[n] = results.cluster_centers_
