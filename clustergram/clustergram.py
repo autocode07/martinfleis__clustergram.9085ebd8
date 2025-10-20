@@ -206,9 +206,7 @@ class Clustergram:
         self.cluster_centers = {}
 
         for n in self.k_range:
-            s = time()
             results = KMeans(n_clusters=n, **self.engine_kwargs).fit(data, **kwargs)
-            self.labels[n] = results.labels_
             self.cluster_centers[n] = results.cluster_centers_
 
             print(f"K={n} fitted in {time() - s} seconds.") if self.verbose else None
