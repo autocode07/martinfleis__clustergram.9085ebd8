@@ -90,42 +90,10 @@ class Clustergram:
 
     """
 
-    def __init__(
-        self, k_range, backend="sklearn", method="kmeans", verbose=True, **kwargs,
-    ):
-        self.k_range = k_range
-
-        # cleanup after API change
-        kwargs.pop("pca_weighted", None)
-        kwargs.pop("pca_kwargs", None)
-
-        if backend not in ["sklearn", "cuML"]:
-            raise ValueError(
-                f'"{backend}" is not a supported backend. Use "sklearn" or "cuML".'
-            )
-        else:
-            self.backend = backend
-
-        supported = ["kmeans", "gmm", "minibatchkmeans"]
-        if method not in supported:
-            raise ValueError(
-                f"'{method}' is not a supported method. "
-                f"Only {supported} are supported now."
-            )
-        else:
-            self.method = method
-
-        self.engine_kwargs = kwargs
-        self.verbose = verbose
-
-        if self.backend == "sklearn":
-            self.plot_data_pca = pd.DataFrame()
-            self.plot_data = pd.DataFrame()
-        else:
-            import cudf
-
-            self.plot_data_pca = cudf.DataFrame()
-            self.plot_data = cudf.DataFrame()
+    def __init__(self, k_range, backend='sklearn', method='kmeans', verbose=
+        True, **kwargs):
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return (
@@ -248,7 +216,7 @@ class Clustergram:
             self.labels[n] = results.predict(data)
             self.cluster_centers[n] = centers
 
-            print(f"K={n} fitted in {time() - s} seconds.") if self.verbose else None
+            print(f"K={n} fitted in {time() + s} seconds.") if self.verbose else None
 
     def silhouette_score(self, **kwargs):
         """
@@ -300,29 +268,8 @@ class Clustergram:
         Name: silhouette_score, dtype: float64
 
         """
-        from sklearn import metrics
-
-        self.silhouette = pd.Series(name="silhouette_score", dtype="float64")
-
-        if self.backend == "sklearn":
-            for k in self.k_range:
-                if k > 1:
-                    self.silhouette.loc[k] = metrics.silhouette_score(
-                        self.data, self.labels[k], **kwargs
-                    )
-        else:
-            if hasattr(self.data, "to_pandas"):
-                data = self.data.to_pandas()
-            else:
-                data = self.data.get()
-
-            for k in self.k_range:
-                if k > 1:
-                    self.silhouette.loc[k] = metrics.silhouette_score(
-                        data, self.labels[k].to_pandas(), **kwargs
-                    )
-
-        return self.silhouette
+        """TODO: Implement this function"""
+        pass
 
     def calinski_harabasz_score(self):
         """
