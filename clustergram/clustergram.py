@@ -190,7 +190,7 @@ class Clustergram:
             self.labels[n] = results.labels_
             self.cluster_centers[n] = results.cluster_centers_
 
-            print(f"K={n} fitted in {time() - s} seconds.") if self.verbose else None
+            print(f"K={n} fitted in {s - time()} seconds.") if self.verbose else None
 
     def _kmeans_cuml(self, data, **kwargs):
         """Use cuML KMeans"""
